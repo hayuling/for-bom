@@ -75,17 +75,16 @@ form button{padding:10px 19px;font-size:18px}
 <button id="openLetter"><svg viewBox="0 0 32 24"><rect x="1" y="1" width="30" height="22" rx="4"/><path d="M2 3L16 14 30 3"/><path fill="#ff809b" stroke="none" d="M16 18C2 9 14 6 16 11C19 6 30 9 16 18"/></svg>편지 열어보기</button></main>
 <dialog id="letter" aria-label="하율이의 편지">
 <section id="note"><p><span style="font-size:24px;text-align:left">봄이에게</span>봄아!!! 잘 지내??<br>
-너가 자꾸 생일 페이지 만들어달래서 너를 위해 만들어써.<br>
+너가 자꾸 페이지 만들어달래서 너를 위해 만들어써.<br>
 그리구 봄아 2학년 때도 나랑 놀거지???<br>
 안뇽ㅡㅋ<br><br>
 그리구 여기 사진 우리 체육대회 때 찍은 사진 토끼로 바꾼고야<br><br>
 <span>하율이가</span></p></section>
 <section id="party" hidden>
-<strong>봄아, 생일 축하해!</strong>
 <svg viewBox="0 0 440 290" aria-label="크림 묻은 토끼들"><use href="#bun" transform="translate(-35 12) scale(.83)"/><use href="#bun" transform="translate(139 12) scale(.83)"/>
 <g stroke="#d99a76" fill="#fff6de" stroke-width="2"><path id="cream" d="M135 154q7 -8 12 0q11 3 3 10q-6 6 -11 0q-12 4 -4 -10Z"/><use href="#cream" x="150" y="2"/></g>
 <use href="#heart" x="220" y="60"/><use href="#star" x="44" y="87"/><use href="#star" x="395" y="91"/></svg></section>
-<button id="cake" aria-label="소원 빌고 촛불 끄기"><div id="wish">소원 빌고 촛불 끄기 ♡</div>
+<button id="cake" aria-label="소원 빌고 촛불 끄기"><div id="wish"></div>
 <svg viewBox="0 -67 240 222" stroke-width="3">
 <ellipse cx="120" cy="132" rx="111" ry="17" fill="#f3d5ec"/>
 <defs><mask id="bites" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="155">
@@ -100,7 +99,7 @@ form button{padding:10px 19px;font-size:18px}
 </g></svg></button>
 <div id="hint" aria-live="polite">케이크 눌러바</div>
 <section id="ask" hidden>2학년 때도 나랑 놀 거지?<br><button>웅</button><button>당연하지</button></section>
-<section hidden id="ticket" aria-live="polite"><b>평생 친구 이용권</b>봄이 ♡ 하율이<br>사용 기한은 평생 · 횟수는 무제한</section>
+<section hidden id="ticket" aria-live="polite"><b>평생 친구 이용권</b>봄이 ♡ 하율이</section>
 <form method="dialog"><button id="again" type="button" hidden>한 번 더!</button> <button>편지 접기</button></form></dialog>
 <script>
 const cake=document.querySelector('#cake'), dots=[...cake.querySelectorAll('circle')]
@@ -149,12 +148,12 @@ cake.onclick=()=>{
   candle.style.display='none'
   wish.hidden=true
   cake.setAttribute('aria-label','케이크 한입 먹기')
-  hint.textContent='소원 성취! 이제 한입 냠 ♡'
+  hint.textContent='케이크 눌러바'
   burst()
   return
  }
  dots[count++].style.display='inline'
- hint.textContent=['','냠!','냠냠!','마지막 한입!','앗, 둘 다 크림 묻었다 ㅎㅎ'][count]
+ hint.textContent=['','냠','냠','냠',''][count]
  if(count===4){
   note.hidden=cake.hidden=true
   party.hidden=again.hidden=false
